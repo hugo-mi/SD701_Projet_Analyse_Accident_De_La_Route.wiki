@@ -10,7 +10,7 @@ _Analyse d’une base de données des accidents corporels de la circulation rout
 <a href="#section-2">**2/ Objectif du projet**</a><br>
 <a href="#section-3">**3/ Présentation du « Dataset »**</a><br>
 
-<div id="section-1">**1/ Présentation du projet**</div>
+<div id="section-1">1/ Présentation du projet</div>
 
 Dans le cadre du projet SD 701 nous souhaitons analyser une base de données des accidents corporels de la circulation routières. 
 En appliquant différentes méthodes de DataMining sur un ensemble de jeux de données relatifs aux accidents de la route nous souhaitons déterminer les facteurs qui influencent la gravité d’un accident. 

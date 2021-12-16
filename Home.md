@@ -12,8 +12,8 @@ _Analyse d’une base de données des accidents corporels de la circulation rout
 **4. Pre-processing** <br>
 **5. Exploration des données** <br>
 **6. Sélection des variables** <br>
-**7. Algorithme Apriori** <br>
-**8. Algorithme Regression Logistique** <br>
+**7. Application de l'algorithme Apriori (règles d'associations)** <br>
+**8. Application de l'algorithme Regression Logistique** <br>
 
 
 ## 1/ Présentation du projet
@@ -61,7 +61,63 @@ o	Décrit les véhicules impliqués dans l’accident (n° plaque immatriculatio
 
 o	Décrit les usagers impliqués dans l’accident (place de l’usager dans le véhicule, gravité, trajet de l’usager,…)
 
-Chacune des variables contenues dans une rubrique est reliée aux variables des autres rubriques. Le n° d'identifiant de l’accident (Cf. **"_Num_Acc_"**) présent dans ces 4 rubriques permet d'établir un lien entre toutes les variables qui décrivent un accident. Quand un accident comporte plusieurs véhicules, il est également possible de relier chaque véhicule à ses occupants. Ce lien est fait par la variable _Num_veh_.
+Chacune des variables contenues dans une rubrique est reliée aux variables des autres rubriques. Le n° d'identifiant de l’accident (Cf. **"_Num_Acc_"**) présent dans ces 4 rubriques permet d'établir un lien entre toutes les variables qui décrivent un accident. Quand un accident comporte plusieurs véhicules, il est également possible de relier chaque véhicule à ses occupants. Ce lien est fait par la variable **_Num_veh_**.
 
 ## 4/ Pre-processing
 
+L'objectif de la phase de pre-processing est d'étudier la distrution des valeurs de chaque covariable afin d'effectuer un choix sur les variables à garder et celle à rejeter et ce tout en prenant en compte le contexte de notre étude. Il s'avère que pour la plupart des variables ont été re-encodées en suivant la stratégie one-hot encoding. 
+
+Voici un exemple pour le ré-encodage de la variable **_catu_** de la table **_Usagers_**
+
+[img one hot encoding]
+
+Les choix que nous avons entrepris pour ré-encoder chacune des variables sont décrits dans le notebook **Projet_EGVD_PreProcessing**
+
+**Distribution des variables de la table **_Caractéristique_**
+
+[img stats descriptives]
+
+**Distribution des variables de la table **_Lieux_**
+
+[img stats descriptives]
+
+**Distribution des variables de la table **_Usagers_**
+
+[img stats descriptives]
+
+**Distribution des variables de la table Véhicules**
+
+[img stats descriptives]
+
+## 5/ Exploration des données
+
+Pour la section fouille de données nous avons choisi d'effectuer des analyses descriptives plus poussées qui sont les suivantes
+
+### 1ère Visualisation : Carte de France interactive du nombre d\'accident par département en 2019
+
+### 2ème Visualisation : Carte de France interactive pour localiser tous les accidents d'un département en particulier en 2019
+
+### 3ème Visualisation : Evolution du nombre des accidents en 2019 en fonction de la saison
+
+### 4ème Visualisation : Evolution du nombre des accidents en 2019
+
+## 6/ Sélection des variables
+
+## 7/ Application de l'algorithme Apriori (règles d'associations)
+
+Afin de répondre à l'objectif de notre étude qui on le rappel est de trouver les facteurs aggravant d'un accident, nous avons choisi d'appliquer l'algorithme Apriori. En utilisant cet algorithme nous espérons pouvoir déterminer les ensembles des éléments fréquents causant des accidents graves. 
+Pour ce faire, il procède en identifiant les éléments individuels fréquents dans la base de données et en les étendant à des ensembles d'éléments de plus en plus grands tant que ces ensembles d'éléments apparaissent suffisamment souvent dans la base de données.
+Les itemsets fréquents déterminés par **Apriori ** peuvent être utilisés pour déterminer des règles d'association qui mettent en évidence des tendances générales dans la base de données : cela a des applications dans des domaines tels que  l'analyse du panier de commandes pour un site de e-commerce.
+
+L'algorithme Apriori fait intervenir, 3 métriques qui sont les suivantes : 
+
+**Le support :** il représente la fiabilité. Ce critère permet de fixer un seuil en dessous duquel les règles ne sont pas considérées comme fiables. Il est nécéssaire de fixer un seuil de support minimal à respecter pour éviter de sélectionner des règles d’association qui seraient trop rares. Il se calcul de la manière suivante :
+![formula](https://render.githubusercontent.com/render/math?math=\operatorname{support}(A \rightarrow C)=\operatorname{support}(A \cup C), \quad \text { range: }[0,1])
+
+**La confiance :** elle représente la précision de la règle et peut être vue comme la probabilité conditionnelle Conf(F1 -> F2) = P(F2|F1).
+
+**Le lift :** il caractérise l’intérêt de la règle, sa force. Un lift > 1 indique qu’il existe bien un lien entre les 2 éléments. 
+
+Une « Bonne règle » correspond à un règle dont le support et la confiance sont élevées.
+
+## 8/ Application  de l'algorithme Regression Logistique

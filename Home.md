@@ -6,9 +6,9 @@ _Analyse d’une base de données des accidents corporels de la circulation rout
 ## Sommaire
 
 
-<a href="#section-1">**1/ Présentation du projet**</a>
-<a href="#section-2">**2/ Objectif du projet**</a>
-<a href="#section-3">**3/ Présentation du « Dataset »**</a>
+<a href="#section-1">**1/ Présentation du projet**</a><br>
+<a href="#section-2">**2/ Objectif du projet**</a><br>
+<a href="#section-3">**3/ Présentation du « Dataset »**</a><br>
 
 <div id="section-1">**1/ Présentation du projet**</div>
 

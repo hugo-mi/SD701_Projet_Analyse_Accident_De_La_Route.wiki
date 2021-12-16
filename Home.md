@@ -9,10 +9,11 @@ _Analyse d’une base de données des accidents corporels de la circulation rout
 <a href="#section-1">**1/ Présentation du projet**</a><br>
 <a href="#section-2">**2/ Objectif du projet**</a><br>
 <a href="#section-3">**3/ Présentation du « Dataset »**</a><br>
-
- - [**1/ Présentation du projet**](#section-1)
- - [**2/ Objectif du projet**](#section-2)
- - [**3/ Présentation du « Dataset »**](#section-3)
+<a href="#section-4">**4/ Pre-processing**</a><br>
+<a href="#section-5">**5/ Exploration des données**</a><br>
+<a href="#section-6">**6/ Sélection des variables**</a><br>
+<a href="#section-7">**7/ Algorithme Apriori**</a><br>
+<a href="#section-8">**8/ Algorithme Regression Logistique**</a><br>
 
 <div id="section-1">1/ Présentation du projet</div>
 
